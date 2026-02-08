@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose Day Surprise 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at center, #000000, #111, #222);
+  position:relative;
+}
+
+/* Center message */
+#message{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  color:#FFD966; /* medium golden */
+  text-align:center;
+  font-size:32px;
+  font-weight:800;
+  text-shadow:0 0 10px #FFD966,0 0 15px #FFC966;
+  transition:.6s;
+  z-index:9999;
+}
+
+/* Falling hearts */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation: fall linear infinite;
+  pointer-events:none;
+  text-shadow:0 0 6px #FFD966,0 0 10px #FFC966;
+}
+
+/* Falling petals */
+.petal{
+  position:absolute;
+  font-size:24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform: translateY(100vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="music" loop autoplay muted oncanplay="this.muted=false">
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Center message -->
+<div id="message">
+🌹
+ஆயிரம் உறவுகள் என்னிடம் பேசினாலும் நான் பேச நினைக்கும் ஒரே ஒரு உறவு நீ மட்டுந்தான்..💞</div>
+
+<script>
+const message = document.getElementById("message");
+
+// Show center message after 1 sec
+setTimeout(()=>{
+  message.style.transform="translate(-50%,-50%) scale(1)";
+},1000);
+
+// Play music on user click (fallback)
+document.body.addEventListener("click", ()=>{
+  document.getElementById("music").play().catch(()=>{});
+});
+
+// Create Hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerText="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=18+Math.random()*15+"px";
+  heart.style.animationDuration=4+Math.random()*3+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+
+// Create Petals
+function createPetal(){
+  const petal = document.createElement("div");
+  petal.className="petal";
+  petal.innerText="🌹";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=6+Math.random()*4+"s";
+  petal.style.opacity=0.5+Math.random()*0.5;
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),10000);
+}
+
+// Continuous animation
+setInterval(createHeart, 250);
+setInterval(createPetal, 300);
+</script>
+</body>
+</html>
